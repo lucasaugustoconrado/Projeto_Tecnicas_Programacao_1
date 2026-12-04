@@ -1,6 +1,9 @@
 #base de dados games.csv(Por seu tamanho enorme)
 dados/games.csv
 
+#Pasta Backup(Contém arquivos já gitados, só os mantenho na minha máquina para acesso fácil)
+bkp/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
