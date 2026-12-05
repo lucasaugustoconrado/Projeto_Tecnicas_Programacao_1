@@ -1,5 +1,6 @@
-#base de dados games.csv(Por seu tamanho enorme)
-dados/games.csv
+
+#venv do projeto
+.venv
 
 #Pasta Backup(Contém arquivos já gitados, só os mantenho na minha máquina para acesso fácil)
 bkp/
@@ -12,6 +13,8 @@ __pycache__/
 # C extensions
 *.so
 
+#arquivos lock
+*.lock
 # Distribution / packaging
 .Python
 build/
