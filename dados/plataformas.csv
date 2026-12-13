@@ -1,6 +1,6 @@
 ﻿vgsales,metacritic,fabricante,data_de_lancamento,nome_plataforma_amigavel
 2600,2600,Atari,1977-09-11,Atari 2600
-3DO,3DO,,1993-10-04,3DO
+3DO,3DO,Desconhecido,1993-10-04,3DO
 3DS,3DS,Nintendo,2011-02-26,3DS
 DC,Dreamcast,Sega,1998-11-27,Dreamcast
 DS,DS,Nintendo,2004-11-21,DS
@@ -12,7 +12,7 @@ GG,GG,Sega,1990-10-06,Game Gear
 N64,Nintendo 64,Nintendo,1996-06-23,Nintendo 64
 NES,NES,Nintendo,1983-07-15,NES
 NG,NG,SNK,1990-04-26,Neo Geo
-PC,PC,,,PC
+PC,PC,Desconhecido,1985-01-01,PC
 PCFX,PCFX,NEC,1994-12-23,PC-FX
 PS,PlayStation,Sony Computer Entertainment,1994-12-03,PlayStation
 PS2,PlayStation 2,Sony Computer Entertainment,2000-03-04,PlayStation 2
