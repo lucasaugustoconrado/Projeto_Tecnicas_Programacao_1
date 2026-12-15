@@ -28,8 +28,8 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 
 ## 👥 3. Equipe
 
-1. **Lucas**  
-2. **Luís Fernando**  
+1. **Lucas Augusto Conrado Gomes**
+2. **Luís Fernando Mendes Pinheiro**  
 3. **Marcelo**  
 
 ---
@@ -69,6 +69,27 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 
 **Observação:** A coluna **Summary** será excluída, pois não é necessária para a análise e sua exclusão reduz consideravelmente o tamanho do arquivo. 
 
+### 4.3 Base Auxiliar: Plataformas (`plataformas.csv`)
+* **Origem:** Criação própria, com a ajuda de IA Generativa.
+* **Recorte:** Plataformas de videogames cobertas pela base vgsales.
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `vgsales` | Texto (String) | Nome da plataforma como aparece na base vgsales. |
+| `metacritic` | Texto (String) | Nome da plataforma como aparece na base metacritic. |
+| `fabricante` | Texto (String) | Publicadora da fabricante do console. |
+| `data_de_lancamento` | Data(Date) | Data de lançamento do console em seu primeiro território(PC consideramos o primeiro jogo da plataforma na base vgsales). |
+| `nome_plataforma_amigavel` | Texto (String) | Nome mais amigável da plataforma, para relatórios. |
+
+### 4.4 Base Auxiliar: Jogos comercializados com console (`jogos_comercializado_com_console.csv`)
+* **Origem:** Criação própria, com a ajuda de IA Generativa.
+* **Recorte:** Jogos comercializados junto do console(em um bundle) tanto no lançamento como posteriormente na vida do console.
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `Nome` | Texto (String) | Nome do jogo conforme base vgsales. |
+| `Regiao` | Categórica | Região que a venda ocorreu(Quando for global também deixamos linha para as regiões individuais). |
+| `Plataforma` | Categórica| Plataforma de lançamento, conforme base VGsales. |
 ---
 
 ## 📁 5. Estrutura do Repositório
