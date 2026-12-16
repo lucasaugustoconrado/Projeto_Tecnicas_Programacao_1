@@ -3,11 +3,11 @@
 
 ## 🎮 1. Sobre o Projeto
 
-Simulamos o trabalho de uma equipe de dados que precisa apoiar uma **decisão de investimento em jogos**.  
-Escolhemos duas bases públicas e sujas e respondemos a cinco perguntas estratégicas, cada uma terminando em uma **recomendação** com evidência, risco e o que ainda precisa ser validado.  
+Simulamos o trabalho de uma equipe de dados que precisa apoiar uma **decisão de investimento em jogos**.
+Usamos **duas bases públicas e sujas** (Video Game Sales e Metacritic) e **duas tabelas auxiliares que nós mesmos montamos** (plataformas e jogos vendidos junto com o console). Respondemos a cinco perguntas estratégicas, cada uma terminando em uma **recomendação** com evidência, risco e o que ainda precisa ser validado.
 O foco é o **processo**: diagnosticar os problemas, tratar cada um com justificativa e não tratar correlação como causa.
 
-As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ipynb).
+As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ipynb), já com as saídas e os gráficos executados.
 
 ![alt text](controles.jpg)
 
@@ -56,7 +56,7 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 
 ### 4.2. Base Auxiliar: Metacritic Games (`games.csv`)
 * **Origem:** [Kaggle — Metacritic Games](https://www.kaggle.com/datasets/henrylin03/metacritic-games-user-reviews-and-metascores) (atualizada até 2022).
-* **Recorte:** Notas médias consolidadas de críticos especializados e usuários.
+* **Recorte:** Notas médias consolidadas de críticos especializados e usuários (142.417 registros; 78,75% com metascore `tbd`).
 
 | Coluna | Tipo | Descrição |
 |---|---|---|
@@ -67,7 +67,7 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 | `metascore` | Numérica (Int) | Nota média ponderada da crítica especializada (escala de **0 a 100**). |
 | `userscore` | Numérica/Texto | Nota média atribuída pelos jogadores (escala de **0 a 10**, contendo valores `'tbd'` quando há poucas avaliações). |
 
-**Observação:** A coluna **Summary** será excluída, pois não é necessária para a análise e sua exclusão reduz consideravelmente o tamanho do arquivo. 
+**Passo manual feito fora do notebook:** o arquivo original do Kaggle tem a coluna `summary` (descrição longa do jogo), que foi **removida antes de subir o arquivo para o GitHub** para reduzir o tamanho. Ela não é usada na análise. 
 
 ### 4.3 Base Auxiliar: Plataformas (`plataformas.csv`)
 * **Origem:** Criação própria, com a ajuda de IA Generativa.
@@ -77,18 +77,18 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 |---|---|---|
 | `vgsales` | Texto (String) | Nome da plataforma como aparece na base vgsales. |
 | `metacritic` | Texto (String) | Nome da plataforma como aparece na base metacritic. |
-| `fabricante` | Texto (String) | Publicadora da fabricante do console. |
-| `data_de_lancamento` | Data(Date) | Data de lançamento do console em seu primeiro território(PC consideramos o primeiro jogo da plataforma na base vgsales). |
+| `fabricante` | Texto (String) | Publicadora da fabricante do console (ex.: Sony Computer Entertainment, Microsoft Game Studios). |
+| `data_de_lancamento` | Data(Date) | Data de lançamento do console em seu primeiro território (para PC, consideramos o primeiro jogo da plataforma na base vgsales). |
 | `nome_plataforma_amigavel` | Texto (String) | Nome mais amigável da plataforma, para relatórios. |
 
 ### 4.4 Base Auxiliar: Jogos comercializados com console (`jogos_comercializado_com_console.csv`)
 * **Origem:** Criação própria, com a ajuda de IA Generativa.
-* **Recorte:** Jogos comercializados junto do console(em um bundle) tanto no lançamento como posteriormente na vida do console.
+* **Recorte:** Jogos comercializados junto do console (em um bundle) tanto no lançamento como posteriormente na vida do console.
 
 | Coluna | Tipo | Descrição |
 |---|---|---|
 | `Nome` | Texto (String) | Nome do jogo conforme base vgsales. |
-| `Regiao` | Categórica | Região que a venda ocorreu(Quando for global também deixamos linha para as regiões individuais). |
+| `Regiao` | Categórica | Região que a venda ocorreu (quando for global, também há linhas para as regiões individuais). |
 | `Plataforma` | Categórica| Plataforma de lançamento, conforme base VGsales. |
 ---
 
@@ -96,14 +96,16 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 
 ```text
 Projeto_Tecnicas_Programacao_1/
-├── .gitignore                                  # Ignora arquivos temporários, caches e ambientes virtuais
+├── .gitignore                                  # Ignora temporários, caches, ambientes virtuais 
 ├── README.md                                   # Documentação principal e guia de instalação
 ├── controles.jpg                               # Imagem para ilustração
-├── dados/                                      
-│   ├── vgsales.csv                             # Base original baixada do Kaggle
-│   └── games.csv                               # Base original baixada do Kaggle com exclusão da coluna **Summary**
+├── dados/
+│   ├── vgsales.csv                             # Base original do Kaggle (VGChartz)
+│   ├── games.csv                               # Base original do Kaggle (Metacritic), sem a coluna summary
+│   ├── plataformas.csv                         # Tabela auxiliar própria: plataformas e fabricantes
+│   ├── jogos_comercializado_com_console.csv    # Tabela auxiliar própria: jogos vendidos em bundle
 └── notebooks/
-    └── analise.ipynb                           # Código completo, diagnóstico, gráficos e conclusões
+    └── analise.ipynb                           # Código completo, diagnóstico, gráficos e conclusões (com saídas)
 ```
 
 ---
@@ -112,7 +114,7 @@ Projeto_Tecnicas_Programacao_1/
 
 ### Pré-requisitos
 Antes de começar, certifique-se de ter instalado em seu computador:
-1. **Python 3.9 ou superior** ([Baixar Python](https://www.python.org/downloads/) — *no Windows, marque a opção **"Add Python to PATH"** durante a instalação*);
+1. **Python 3.12 ou superior** ([Baixar Python](https://www.python.org/downloads/) — *no Windows, marque a opção **"Add Python to PATH"** durante a instalação*). O notebook usa f-strings com aspas aninhadas, que só funcionam a partir do 3.12;
 2. **Git** ([Baixar Git](https://git-scm.com/downloads));
 3. Um editor de código com suporte a Jupyter Notebooks, como o **VS Code** (com a extensão *Jupyter*) ou o próprio **JupyterLab**.
 
@@ -133,23 +135,24 @@ cd Projeto_Tecnicas_Programacao_1
 Instale todas as dependências de análise de dados e visualização de uma só vez:
 
 ```bash
-pip install pandas numpy matplotlib seaborn pyarrow jupyter
+pip install pandas numpy matplotlib seaborn jupyter
 ```
 
 * **Para que serve cada pacote:**
   * `pandas` e `numpy`: manipulação de tabelas, limpeza e cálculos estatísticos vetorizados;
   * `matplotlib` e `seaborn`: geração dos gráficos exploratórios;
-  * `pyarrow`: motor necessário para salvar e ler a base no formato `.parquet`;
   * `jupyter`: ambiente para executar o arquivo `.ipynb`.
 
 ---
 
 ### Passo 3: Conferir os Arquivos de Dados
-Verifique se os dois arquivos originais estão dentro da pasta `dados/`:
-* `dados/vgsales.csv`
-* `dados/games.csv`
+A pasta `dados/` deve conter os **quatro** arquivos:
+* `vgsales.csv`
+* `games.csv`
+* `plataformas.csv`
+* `jogos_comercializado_com_console.csv`
 
-*(Caso não estejam no repositório devido ao tamanho, baixe-os gratuitamente pelos links do Kaggle na seção **Fontes de Dados** acima e coloque-os nessa pasta).*
+*(Se `vgsales.csv` ou `games.csv` faltarem, baixe-os nos links da seção 4. Para `games.csv`, lembre-se de remover a coluna `summary`, conforme explicação da seção 4.2.)*
 
 ---
 
@@ -158,7 +161,7 @@ Verifique se os dois arquivos originais estão dentro da pasta `dados/`:
 * **Pelo VS Code:**
   1. Abra a pasta do projeto no VS Code;
   2. Abra o arquivo `notebooks/analise.ipynb`;
-  3. No canto superior direito, clique em **Select Kernel > Python Environments > Python (versão instalada)**;
+  3. No canto superior direito, clique em **Select Kernel > Python Environments > escolha o interpretador Python instalado**;
   4. Clique no botão **Run All** na barra superior do editor.
 
 Ao final da execução, todos os cálculos e gráficos serão exibidos na tela.
@@ -167,4 +170,4 @@ Ao final da execução, todos os cálculos e gráficos serão exibidos na tela.
 
 ## 📜 7. Licença e Créditos
 Dados: pertencem aos seus autores originais (VGChartz e Metacritic) e foram obtidos via Kaggle, sob as licenças dos respectivos datasets (autores: gregorut e henrylin03). Consulte as páginas dos datasets para os termos de uso.  
-Código e textos deste repositório: produzidos pelos integrantes do grupo para fins educacionais, na disciplina Técnicas de Programação I.
+Código e textos deste repositório: produzidos pelos integrantes do grupo para fins educacionais, na disciplina Técnicas de Programação I.  
