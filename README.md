@@ -30,7 +30,7 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 
 1. **Lucas Augusto Conrado Gomes**
 2. **Luís Fernando Mendes Pinheiro**  
-3. **Marcelo Nunes de Oliveira **  
+3. **Marcelo Nunes de Oliveira**  
 
 ---
 
@@ -55,14 +55,14 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 | `Global_Sales` | Numérica (Float) | Soma total de vendas mundiais (em milhões de unidades). |
 
 ### 4.2. Base Auxiliar: Metacritic Games (`games.csv`)
-* **Origem:** [Kaggle — Metacritic Games](https://www.kaggle.com/datasets/henrylin03/metacritic-games-user-reviews-and-metascores) (atualizada até 2022).
+* **Origem:** [Kaggle — Metacritic Games](https://www.kaggle.com/datasets/henrylin03/metacritic-games-user-reviews-and-metascores) (atualizada até 2023).
 * **Recorte:** Notas médias consolidadas de críticos especializados e usuários (142.417 registros; 78,75% com metascore `tbd`).
 
 | Coluna | Tipo | Descrição |
 |---|---|---|
 | `name` | Texto (String) | Nome do jogo catalogado no Metacritic (utilizado como chave de cruzamento). |
 | `platform` | Categórica | Plataforma para a qual a avaliação foi registrada. |
-| `release_date` | Texto (String) | Data de lançamento do jogo. |
+| `release_date` | Data(Date) | Data de lançamento do jogo. |
 | `summary` | Texto (String) | Descrição do jogo. |
 | `metascore` | Numérica (Int) | Nota média ponderada da crítica especializada (escala de **0 a 100**). |
 | `userscore` | Numérica/Texto | Nota média atribuída pelos jogadores (escala de **0 a 10**, contendo valores `'tbd'` quando há poucas avaliações). |
@@ -77,7 +77,7 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 |---|---|---|
 | `vgsales` | Texto (String) | Nome da plataforma como aparece na base vgsales. |
 | `metacritic` | Texto (String) | Nome da plataforma como aparece na base metacritic. |
-| `fabricante` | Texto (String) | Publicadora da fabricante do console (ex.: Sony Computer Entertainment, Microsoft Game Studios). |
+| `publisher_do_fabricante` | Texto (String) | Publicadora da fabricante do console (ex.: Sony Computer Entertainment, Microsoft Game Studios). |
 | `data_de_lancamento` | Data(Date) | Data de lançamento do console em seu primeiro território (para PC, consideramos o primeiro jogo da plataforma na base vgsales). |
 | `nome_plataforma_amigavel` | Texto (String) | Nome mais amigável da plataforma, para relatórios. |
 
