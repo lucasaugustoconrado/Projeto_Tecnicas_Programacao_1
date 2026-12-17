@@ -30,7 +30,7 @@ As respostas estão no notebook [`notebooks/analise.ipynb`](notebooks/analise.ip
 
 1. **Lucas Augusto Conrado Gomes**
 2. **Luís Fernando Mendes Pinheiro**  
-3. **Marcelo Nunes de Oliveira**  
+3. **Marcelo Nunes de Oliveira **  
 
 ---
 
